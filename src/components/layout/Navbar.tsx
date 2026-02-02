@@ -11,13 +11,12 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show navbar after scrolling past 100px
-      setIsVisible(window.scrollY > 100);
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -34,9 +33,9 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isVisible 
-          ? "translate-y-0 bg-background/95 backdrop-blur-md shadow-soft py-3" 
-          : "-translate-y-full"
+        isScrolled 
+          ? "bg-background/95 backdrop-blur-md shadow-soft py-3" 
+          : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto px-4">
@@ -47,7 +46,9 @@ const Navbar = () => {
             onClick={(e) => { e.preventDefault(); scrollToSection("#home"); }}
             className="flex items-center"
           >
-            <span className="text-2xl md:text-3xl font-serif font-bold tracking-tight text-primary">
+            <span className={`text-2xl md:text-3xl font-serif font-bold tracking-tight ${
+              isScrolled ? "text-primary" : "text-primary-foreground"
+            }`}>
               Sassy<span className="text-gradient-gold">bypreshie</span>
             </span>
           </a>
@@ -58,7 +59,9 @@ const Navbar = () => {
               <button
                 key={link.label}
                 onClick={() => scrollToSection(link.href)}
-                className="font-medium transition-colors text-foreground hover:text-accent"
+                className={`font-medium transition-colors hover:text-accent ${
+                  isScrolled ? "text-foreground" : "text-primary-foreground"
+                }`}
               >
                 {link.label}
               </button>
@@ -72,12 +75,16 @@ const Navbar = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              <Button variant="outline" size="sm">
+              <Button 
+                variant={isScrolled ? "outline" : "ghost"} 
+                size="sm"
+                className={!isScrolled ? "text-primary-foreground hover:bg-primary-foreground/10" : ""}
+              >
                 <Instagram className="w-4 h-4" />
               </Button>
             </a>
             <a href="tel:09054414668">
-              <Button variant="default" size="sm">
+              <Button variant={isScrolled ? "default" : "gold"} size="sm">
                 <Phone className="w-4 h-4 mr-2" />
                 Contact
               </Button>
@@ -87,7 +94,9 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-foreground"
+            className={`lg:hidden p-2 ${
+              isScrolled ? "text-foreground" : "text-primary-foreground"
+            }`}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -101,7 +110,11 @@ const Navbar = () => {
                 <button
                   key={link.label}
                   onClick={() => scrollToSection(link.href)}
-                  className="py-3 px-4 rounded-lg font-medium transition-colors text-left text-foreground hover:bg-secondary"
+                  className={`py-3 px-4 rounded-lg font-medium transition-colors text-left ${
+                    isScrolled 
+                      ? "text-foreground hover:bg-secondary" 
+                      : "text-primary-foreground hover:bg-primary-foreground/10"
+                  }`}
                 >
                   {link.label}
                 </button>
@@ -119,7 +132,7 @@ const Navbar = () => {
                   </Button>
                 </a>
                 <a href="tel:09054414668" className="flex-1">
-                  <Button variant="default" className="w-full">
+                  <Button variant={isScrolled ? "default" : "outline"} className="w-full">
                     <Phone className="w-4 h-4 mr-2" />
                     Call
                   </Button>
